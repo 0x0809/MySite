@@ -1,0 +1,72 @@
+site_name: Azu
+site_url: https://azu.neuralynx.net
+theme:
+  name: materialx
+  font:
+    text: Merriweather
+
+  palette:
+  #- logo: assets/logo.png
+  #- favicon: assets/logo.png
+    # Palette toggle for light mode
+  - scheme: default
+    toggle:
+      icon: material/toggle-switch
+      name: Switch to dark mode
+    # Palette toggle for dark mode
+  - scheme: slate
+    toggle:
+      icon: material/toggle-switch-off-outline
+      name: Switch to light mode
+
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    #- navigation.instant.preview
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    #- navigation.expand
+    - navigation.path
+    #- toc.integrate
+    - navigation.top
+    #- navigation.footer
+    #- navigation.indexes
+    - search.suggest
+    - search.highlight
+    #- search.share
+    - header.autohide
+    - content.code.copy
+
+nav:
+- Home: index.md
+- Notes:
+  - CCNA:
+    - Etherchannel: ccna/D23 - Etherchannel.md
+- Blog: 
+  - blog/index.md
+- Tags: tags.md
+- About: about.md
+
+markdown_extensions:
+- pymdownx.highlight:
+    anchor_linenums: true
+    line_spans: __span
+    pygments_lang_class: true
+- pymdownx.inlinehilite
+- pymdownx.snippets
+- pymdownx.superfences
+
+plugins:
+- search
+- blog
+- tags
+
+#copyright: Copyright &copy; 2026 Azu
+
+extra:
+  #social:
+    #- icon: fontawesome/brands/discord
+    #  link: https://discord.com
+    #  name: Azu on Discord
+  generator: false
