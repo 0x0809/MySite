@@ -1,6 +1,6 @@
 ---
 tags:
-  - Etherchannel
+  - CCNA
 ---
 
 >Etherchannel also called **Port Channel**/**LAG**(Link Aggregation Group)

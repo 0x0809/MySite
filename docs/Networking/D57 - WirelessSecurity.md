@@ -1,0 +1,89 @@
+---
+tags:
+  - CCNA
+---
+
+#### Authentication Method
+- open auth
+	- client send auth req and AP accepts it(auth via captive portal)
+	- can combine with other method before network access granted
+- WEP
+	- provide authentication and encryption( use RC4 ) 
+	- shared-key protocol, require sender/receiver have same key(40/104 bit in length + 24 bit IV)
+	- process
+		- challenge phrase -->
+		- encrypt challenge phrase
+		- <-- compare client encrypted challenge phrase
+- EAP
+	- integrated with 802.1x(port-based network access control)
+	- entity
+		- supplicant
+			- device that want to connect to network
+		- authenticator
+			-  device that provide access to network
+		- authentication server
+			- device received client creds and permit/deny access
+	- supplicant interact with auth server
+	- process(Review!)
+		- supplicant <--- open auth ---> authenticator
+		- supplicant <--- EAP authentication ---> server
+	- authentication framework for :
+		- LEAP
+			- improvement over WEP
+			- client must provide username/password to authenticate
+			- mutual authentication via challenge phrase provided by both sides
+			- dynamic WEP key used
+		- EAP-FAST
+			- process
+				- <--- send PAC
+				- tls tunnel established
+				- <---- authentication via tunnel --->
+		- PEAP
+			- process
+				- <--- send digital cert
+				- tls tunnel established
+				- <--- authentication via tunnel --->
+			- authentication protocol like MS-CHAP is used
+		- EAP-TLS
+			- cert required on every client
+			- no need authenticate via tunnel but it still used to exchange encryption key information
+			- process
+				- <--- digital cert --->
+				- tls tunnel established
+#### Encryption and Integrity method
+- TKIP
+	- temporary solution for WEP vulnerability
+	- use MIC to protect msg integrity(include sender MAC)
+	- key mixing algorithm for every wep key per frame
+	- IV increased to 48 bit
+	- timestamp to prevent reply attack
+	- TKIP seq num to keep track frame
+- CCMP
+	- must supported by device hardware
+	- use AES counter mode for encryption
+	- use CBC-MAC for integrity(MIC)
+- GCMP
+	- allow higher data throughput than CCMP
+	- use AES counter mode for encryption
+	- use GMAC for integrity(MIC)
+#### Wifi Protected Access
+- certificate for device auth/encryption/integrity protocol support; develop by Wi-Fi alliance
+- WPA two auth mode:
+	- personal
+		- four-handshake used for auth and PSK used to generate encryption key
+	- enterprise
+		- 802.1X used with auth server(support all EAP)
+- WPA certification type :
+	- WPA
+		- TKIP
+		- 802.1X and PSK
+	- WPA2
+		- CCMP
+		- 802.1X and PSK
+	- WPA3
+		- GCMP 
+		- 802.1X and PSK
+		- additional security
+			- PMF protect 802.11 management frame
+			- SAE protect four-way handshake
+			- Forward secrecy prevent data being decrypted over the air

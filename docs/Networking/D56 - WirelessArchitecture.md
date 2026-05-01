@@ -1,0 +1,109 @@
+---
+tags:
+  - CCNA
+---
+
+#### 802.11 Frame
+- Frame control (2 byte)
+	- provide info msg type and subtype
+- Duration/ID (2 byte)
+	- time channel dedicated for transmission
+	- identifier for connection
+- Address 1/2/3/4 (6 byte)
+	- Destination
+	- Source
+	- Receiver
+	- Transmitter
+- Sequence control (2 byte)
+	- reassemble fragment and eliminate duplicate frame
+- QoS control (2 byte)
+- HT Control (4 byte)
+	- added to 802.11n to enable HT operation
+		- 802.11n = HT Wi-Fi
+		- 802.11ac = VHT Wi-Fi
+- FCS (4 byte)
+#### Association Process
+- connection state
+	- not authenticated, not associated
+		- probe req -->
+		- probe res <--
+	- authenticated, not associated
+		- auth req -->
+		- auth res <--
+	- authenticated, associated
+		- asso req -->
+		- asso resp <--
+- ways station scan BSS
+	- active
+		- station send probe req and listen for probe res
+	- passive
+		- station listen for beacon message
+#### 802.11 Message Type
+- management
+	- beacon
+	- probe req/res
+	- auth req/res
+	- asso req/res
+- control
+	- RTS
+	- CTS
+	- ACK
+- data
+	- data
+#### AP deployment method
+- autonomous
+	- self-contained system, does not rely on WLC
+	- no central monitoring/management
+- lightweight
+	- also called split-Mac architecture
+	- function of AP splited between AP and WLC
+		- real time operation handle by AP
+		- management function by WLC
+	- use x.509 cert to authenticate AP and WLC
+	- use CAPWAP based on LWAPP
+		- control tunnel
+			- UDP port 5246
+			- management data encrypted
+		- data tunnel
+			- UDP port 5247
+			- data sent to WLC unencrypted(can use DTLS)
+- cloud-based
+	- architecture between autonomous AP and split-MAC
+	- use cloud to manage AP(only management/control traffic)
+	- data traffic does not sent to cloud
+#### Lightweight AP mode
+- local
+	- default mode AP offer BSS for client
+- flexconnect
+	- offer BSS for client
+	- allow AP change from central switching to local switching if tunnel to WLC go down/wlc is on remote(outside LAN)
+- sniffer
+	- not offer BSS for client 
+	- dedicated to capturing 802.11 frame and sent to device run software like wireshark
+- monitor
+	- not offer BSS for client
+	- dedicated to receiving 802.11 frame to detect rogue devices
+- rogue detector
+	- does not even use radio
+	- listen to traffic on wired network to detect rogue devices
+- se-connect
+	- not offer BSS for client
+	- dedicated to RF spectrum analysis on all channels
+- Bridge/Mesh
+	- can be dedicated bridge between sites over long distance
+- Flex plus bridge
+	- flexconnect + bridge/mesh mode
+
+#### WLC deployment
+- unified
+	- hardware appliance in central location
+	- support 6000 AP
+- cloud-based
+	- wlc is vm run on server
+	- support 3000 AP
+- embedded
+	- wlc integrated within switch
+	- support 200 AP
+- mobility express
+	- wlc integrated within AP
+	- support 100 AP

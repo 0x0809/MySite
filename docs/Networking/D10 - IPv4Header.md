@@ -1,0 +1,51 @@
+---
+tags:
+  - CCNA
+---
+
+#### Header
+- version (4 bits)
+	- identifies IP version
+	- value
+		- 0100 = IPv4
+		- 0110 = IPv6
+- IHL (4 bits)
+	- tells total length of the header(because of options IPv4 header need this)
+	- min value is 5 and max is 15
+	- the length of header in 4 byte increments (ex; 5x4 =  20 bytes)
+- DSCP (6 bits)
+	- for QoS prioritze delay-sensitve data
+- ECN (2 bits)
+	- end to end notification of network congestion w/ dropping packets
+	- optional features; need both endpoints supports
+- Total Length (16 bits)
+	- tells total length of the packets
+	- measured in bytes
+	- min value is 20 and max is 65535 (in bytes)
+- Identification (16 bits) 
+	- identified which packet the fragment belongs to
+	- fragment of same packet will have same value
+	- packet fragmented if size > MTU size(1500 bytes)
+- Flag (3 bits)
+	- control/identify fragments
+	- Bit 0 reserved always 0
+	- Bit 1 DF tells packet should not be fragmented
+	- Bit 2 MF set to 1 if more fragment in the packet, 0 for the last fragment
+- Fragment Ofset (13 bits)
+	- tells position of fragment
+	- allows fragmented packets to be reassembled in correct order
+- TTL (8 bits)
+	- prevent infinite loops, by decreasing TTL by 1 each hop and drop packet if it's reach 0
+- Protocols (8 bits)
+	- tells protocol of encapsulated L4 PDU
+	- ex; 6 is TCP, 17 is UDP, 1 is ICMP, 89 is OSPF
+- Header Checksum (16 bits)
+	- used to check errors in IPv4 header(not the payload/data)
+	- packet drop if calculated packet checksum not same is value in this fields
+- Source/Destination IP (32 bits each)
+	- self explanatory
+- Options (0-320 bits)
+	- Rarely used
+	- IHL val is greater than 5 if option value are present
+
+

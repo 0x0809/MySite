@@ -31,18 +31,90 @@ theme:
     #- toc.integrate
     - navigation.top
     #- navigation.footer
-    #- navigation.indexes
+    - navigation.indexes
     - search.suggest
     - search.highlight
     #- search.share
-    - header.autohide
+    - header.autohides
     - content.code.copy
 
 nav:
 - Home: index.md
-- Notes:
-  - CCNA:
-    - Etherchannel: ccna/D23 - Etherchannel.md
+- Networking: 
+  - Networking/index.md
+  - Network Devices: Networking/D1 - Networking Devices.md
+  - Interface and Cabless: Networking/D2 - Interface and Cables.md
+  - TCP/IP model: Networking/D3 - TCP IP Model.md 
+  - Ethernet LAN Switching(Part 1): Networking/D5 - EthernetLANswitchingP1.md
+  - Ethernet LAN Switching(Part 2): Networking/D6 - EthernetLANSwitchingP2.md
+  - IPv4 Adressing(Part 1): Networking/D7 - IPv4AddressingP1.md
+  - IPv4 Adressing(Part 2): Networking/D8 - IPv4AddressingP2.md
+  - Switch Interfaces: Networking/D9 - SwitchInterfaces.md
+  - IPv4 Header: Networking/D10 - IPv4Header.md
+  - Routing Fundamental: Networking/D11 - RoutingFundamentalsP1.md
+  - Static Routing: Networking/D11 - StaticRouting.md
+  - Life of Packet: Networking/D12 - LifeofaPacket.md
+  - Subnetting(Part 1): Networking/D13 - SubnettingP1.md
+  - Subnetting(Part 2): Networking/D14 - SubnettingP2.md
+  - VLSM: Networking/D15 - VLSM.md
+  - VLAN(Part 1): Networking/D16 - VLANP1.md
+  - VLAN(Part 2): Networking/D17 - VLANP2.md
+  - VLAN(Part 3): Networking/D18 - VLANP3.md
+  - DTP&VTP: Networking/D19 - DTP&VTP.md
+  - STP(Part 1): Networking/D20 - STPP1.md
+  - STP(Part 2): Networking/D21 - STPP2.md
+  - Portfast(STP Toolkit): Networking/D21.1 - Portfast(STP Toolkit).md
+  - BPDU Guard & Filter(STP Toolkit): Networking/D21.2 - BPDUGuard&Filter(STP Toolkit).md
+  - Root Guard & Filter(STP Toolkit): Networking/D21.3 - RootGuard(STP Toolkit).md
+  - Loop Guard(STP Toolkit): Networking/D21.4 - LoopGuard(STP Toolkit).md
+  - RSTP: Networking/D22 - RSTP.md
+  - Etherchannel: Networking/D23 - Etherchannel.md
+  - Dynamic Routing: Networking/D24 - DynamicRoute.md
+  - RIP & EIGRP: Networking/D25 - RIP&EIGRP.md
+  - OSPF(Part 1): Networking/D26 - OSPF(Part 1).md
+  - OSPF(Part 2): Networking/D27 - OSPF(Part 2).md
+  - OSPF(Part 3): Networking/D28 - OSPF(Part 3).md
+  - FHRP: Networking/D29 - FHRP.md
+  - TCP & UDP: Networking/D30 - TCP&UDP.md
+  - IPv6(Part 1): Networking/D31 - IPv6(Part 1).md
+  - IPv6(Part 2): Networking/D32 - IPv6(Part 2).md
+  - IPv6(Part 3): Networking/D33 - IPv6(Part 3).md
+  - ACL Intro & Standard: Networking/D34 - Intro&StandardACL.md
+  - ACL Misc & Extended: Networking/D35 - Misc&ExtendedACL.md
+  - CDP & LLDP: Networking/D36 - CDP&LLDP.md
+  - Clock: Networking/D37.0 - Clock.md
+  - NTP: Networking/D37.1 - NTP.md
+  - DNS: Networking/D38 - DNS.md
+  - DHCP: Networking/D39 - DHCP.md
+  - SNMP: Networking/D40 - SNMP.md
+  - Syslog: Networking/D41 - Syslog.md
+  - SSH: Networking/D42 - SSH.md
+  - FTP & TFTP: Networking/D43 - FTP&TFTP.md
+  - Static NAT: Networking/D44 - StaticNAT.md
+  - Dynamic NAT & PAT: Networking/D45 - DynamicNAT&PAT.md
+  - QOS(Part 1): Networking/D46 - QOS(Part 1).md
+  - QOS(Part 2): Networking/D47 - QOS(Part 2).md
+  - Security Fundamentals: Networking/D48 - SecurityFundamentals.md
+  - Port Security: Networking/D49 - PortSecurity(Switch).md
+  - DHCP Snooping: Networking/D50 - DHCPSnooping(Switch).md
+  - Dynamic ARP Inspection: Networking/D51 - DynamicARPInspection(Switch).md
+  - LAN: Networking/D52 - LAN.md
+  - WAN: Networking/D53 - WAN.md
+  - Virtualization & Cloud: Networking/D54.1 - Virtualization&Cloud.md
+  - Containers: Networking/D54.2 - Containers.md
+  - VRF-lite: Networking/D54.3 - VRF-lite.md
+  - Wireless Fundamentals: Networking/D55 - WirelessFundamentals.md
+  - Wireless Architecture: Networking/D56 - WirelessArchitecture.md
+  - Wireless Security: Networking/D57 - WirelessSecurity.md
+  - Wireless Configuration: Networking/D58 - WirelessConfiguration.md
+  - Network Automation: Networking/D59.1 - NetworkAutomation.md
+  - AI & ML: Networking/D59.2 - AI&ML(Part 2).md
+  - JSON, XML & YAML: Networking/D60 - JSON,XML&YAML.md
+  - REST API: Networking/D61.1 - RESTAPI.md
+  - REST API Authentication: Networking/D61.2 - RESTAPIAuthentication.md
+  - SDN: Networking/D62 - SDN.md
+  - Ansible, Puppet, Chef: Networking/D63.1 - Ansible,Puppet,Chef.md
+  - Terraform: Networking/D63.2 - Terraform.md
 - Blog: 
   - blog/index.md
 - Tags: tags.md
@@ -56,6 +128,7 @@ markdown_extensions:
 - pymdownx.inlinehilite
 - pymdownx.snippets
 - pymdownx.superfences
+- admonition
 
 plugins:
 - search
