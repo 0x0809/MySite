@@ -43,7 +43,7 @@ nav:
 - Networking: 
   - Networking/index.md
   - Network Devices: Networking/D1 - Networking Devices.md
-  - Interface and Cabless: Networking/D2 - Interface and Cables.md
+  - Interface and Cables: Networking/D2 - Interface and Cables.md
   - TCP/IP model: Networking/D3 - TCP IP Model.md 
   - Ethernet LAN Switching(Part 1): Networking/D5 - EthernetLANswitchingP1.md
   - Ethernet LAN Switching(Part 2): Networking/D6 - EthernetLANSwitchingP2.md
@@ -129,6 +129,10 @@ markdown_extensions:
 - pymdownx.snippets
 - pymdownx.superfences
 - admonition
+- pymdownx.superfences:
+    custom_fences:
+      - name: mermaid
+        class: mermaid
 
 plugins:
 - search
